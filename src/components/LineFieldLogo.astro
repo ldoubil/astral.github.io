@@ -41,8 +41,16 @@ const lineBPath = 'M333,318 L154,377';
     const ALPHA = [0.15, 0.64, 0.93, 1];
     const SEED = 7319;
     const BRAND = 11;
-    const LINE = '#f4f1eb';
-    const DETECT = '#ff4d00';
+
+    // 跟随 Starlight 默认主题：线条取当前主题的正文白色，检测框取主题强调色
+    const readPalette = () => {
+      const cs = getComputedStyle(document.documentElement);
+      const line = cs.getPropertyValue('--sl-color-white').trim() || '#f4f1eb';
+      const detect = cs.getPropertyValue('--sl-color-text-accent').trim() || '#ff4d00';
+      return { line, detect };
+    };
+
+    let { line: LINE, detect: DETECT } = readPalette();
     const K_PTR = 145;
     const C_PTR = 19;
     const K_BOX = 144;
@@ -554,6 +562,18 @@ const lineBPath = 'M333,318 L154,377';
       if (!document.hidden) last = performance.now();
       evaluate();
     });
+
+    // Starlight 主题切换时同步线条与检测框颜色
+    new MutationObserver(() => {
+      const palette = readPalette();
+      LINE = palette.line;
+      DETECT = palette.detect;
+      if (shouldRun()) {
+        paint();
+      } else {
+        paintStatic();
+      }
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
     evaluate();
     paintStatic();

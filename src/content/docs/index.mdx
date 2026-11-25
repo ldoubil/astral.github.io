@@ -21,6 +21,7 @@ hero:
   tagline: 跨平台 P2P 游戏联机
 ---
 
+import { LinkButton } from '@astrojs/starlight/components';
 import GameGrid from '../../components/GameGrid.astro';
 import DownloadSection from '../../components/DownloadSection.astro';
 import VisitorCounterCard from '../../components/VisitorCounterCard.astro';
@@ -29,45 +30,31 @@ import VisitorCounterCard from '../../components/VisitorCounterCard.astro';
 
 <DownloadSection />
 
-<section className="kt-final">
-    <div className="kt-final-inner">
-        <h2 className="kt-final-title">
-            开一局
-        </h2>
-        <p className="kt-final-desc">
-            下载后创建房间，把房间信息发给朋友就行。
-        </p>
-        <div className="kt-actions">
-            <button type="button" className="kt-btn kt-btn--primary" data-open-game-download>
-                下载 AstralGame
-            </button>
-            <a
-                className="kt-btn"
-                href="https://pd.qq.com/s/90vkmvwar"
-                target="_blank"
-                rel="noopener noreferrer"
-            >
-                腾讯频道 ↗
-            </a>
-            <a
-                className="kt-btn"
-                href="https://qm.qq.com/q/MGETTxg524"
-                target="_blank"
-                rel="noopener noreferrer"
-            >
-                QQ 群 ↗
-            </a>
-        </div>
-    </div>
+<section class="sg-final">
+  <h2>开一局</h2>
+  <p class="sg-section-lead">下载后创建房间，把房间信息发给朋友就行。</p>
+  <div class="sg-final-actions">
+    <LinkButton href="#" variant="primary" data-open-game-download>下载 AstralGame</LinkButton>
+    <LinkButton
+      href="https://pd.qq.com/s/90vkmvwar"
+      variant="secondary"
+      target="_blank"
+      rel="noopener noreferrer"
+    >腾讯频道 ↗</LinkButton>
+    <LinkButton
+      href="https://qm.qq.com/q/MGETTxg524"
+      variant="secondary"
+      target="_blank"
+      rel="noopener noreferrer"
+    >QQ 群 ↗</LinkButton>
+  </div>
 </section>
 
-<section className="kt-footline">
-    <div className="kt-footline-inner">
-        <a className="kt-sponsor" href="https://langlangy.cn/?ife9268" target="_blank" rel="noopener noreferrer">
-            <img src="/images/赞助/logo (1).png" alt="浪浪云" data-zoom-off />
-            <span className="kt-sponsor-text">赞助商 · 浪浪云</span>
-            <span aria-hidden="true">↗</span>
-        </a>
-        <VisitorCounterCard name="astral-home" title="Astral首页" />
-    </div>
+<section class="sg-footline">
+  <a class="sg-sponsor" href="https://langlangy.cn/?ife9268" target="_blank" rel="noopener noreferrer">
+    <img src="/images/赞助/logo (1).png" alt="浪浪云" />
+    <span>赞助商 · 浪浪云</span>
+    <span aria-hidden="true">↗</span>
+  </a>
+  <VisitorCounterCard name="astral-home" title="Astral首页" />
 </section>

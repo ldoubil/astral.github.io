@@ -1,0 +1,527 @@
+/* ==========================================================
+   Astral 站点附加样式
+   全部基于 Starlight 默认主题令牌（--sl-color-* / --sl-text-*），
+   只补充文档站之外的内容：游戏墙、下载、预览、弹窗等。
+   ========================================================== */
+
+/* ---------- 首页 Hero（对齐 Starlight 默认 splash Hero 布局） ---------- */
+
+.sg-hero {
+  display: grid;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 1rem;
+}
+
+.sg-hero-logo {
+  order: 2;
+  width: min(100%, 22rem);
+  margin-inline: auto;
+}
+
+.sg-hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  text-align: center;
+}
+
+.sg-hero-copy > * {
+  max-width: 50ch;
+}
+
+.sg-hero-title {
+  margin: 0;
+  font-size: clamp(var(--sl-text-3xl), calc(0.25rem + 5vw), var(--sl-text-6xl));
+  line-height: var(--sl-line-height-headings);
+  font-weight: 600;
+  color: var(--sl-color-white);
+}
+
+.sg-hero-tagline {
+  margin: 0;
+  font-size: clamp(var(--sl-text-base), calc(0.0625rem + 2vw), var(--sl-text-xl));
+  color: var(--sl-color-gray-2);
+}
+
+.sg-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem 2rem;
+  margin-top: 0.5rem;
+}
+
+@media (min-width: 50rem) {
+  .sg-hero {
+    grid-template-columns: 7fr 4fr;
+    gap: 3%;
+    padding-block: clamp(2.5rem, calc(1rem + 10vmin), 10rem);
+  }
+
+  .sg-hero-logo {
+    width: min(100%, 25rem);
+  }
+
+  .sg-hero-copy {
+    align-items: flex-start;
+    text-align: start;
+  }
+
+  .sg-hero-actions {
+    justify-content: flex-start;
+  }
+}
+
+/* ---------- 通用区块 ---------- */
+
+.sg-section {
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+}
+
+.sg-section > :first-child {
+  margin-top: 0;
+}
+
+.sg-section-lead {
+  color: var(--sl-color-gray-2);
+}
+
+/* ---------- 游戏墙 ---------- */
+
+.sg-games .card {
+  padding: 1rem;
+  gap: 0.25rem;
+}
+
+.sg-games .card .title {
+  font-size: var(--sl-text-base);
+  gap: 0;
+}
+
+.sg-games .card .body {
+  font-size: var(--sl-text-sm);
+  color: var(--sl-color-gray-2);
+}
+
+.sg-games .card .body p {
+  margin: 0;
+}
+
+.sg-game-en {
+  color: var(--sl-color-gray-3);
+}
+
+/* ---------- 下载 ---------- */
+
+.sg-products .card {
+  gap: 0.75rem;
+}
+
+.sg-product-points {
+  margin: 0;
+  padding-left: 1.1rem;
+  color: var(--sl-color-gray-2);
+  font-size: var(--sl-text-sm);
+}
+
+.sg-product-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.sg-product-actions .sl-link-button {
+  margin: 0;
+}
+
+.sg-archive {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--sl-color-hairline);
+  font-size: var(--sl-text-sm);
+  color: var(--sl-color-gray-3);
+}
+
+.sg-archive-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+/* ---------- 终章 CTA ---------- */
+
+.sg-final {
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+}
+
+.sg-final-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  margin-top: 1rem;
+}
+
+.sg-final-actions .sl-link-button {
+  margin: 0;
+}
+
+/* ---------- 赞助与访问统计 ---------- */
+
+.sg-footline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--sl-color-hairline);
+}
+
+.sg-sponsor {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--sl-color-gray-2);
+  font-size: var(--sl-text-sm);
+  text-decoration: none;
+}
+
+.sg-sponsor:hover {
+  color: var(--sl-color-text-accent);
+}
+
+.sg-sponsor img {
+  display: block;
+  height: 1.5rem;
+  width: auto;
+}
+
+.counter-img {
+  display: block;
+  height: auto;
+  max-width: 100%;
+  image-rendering: pixelated;
+}
+
+/* ---------- 预览页 ---------- */
+
+.sg-preview + .sg-preview {
+  margin-top: clamp(2rem, 5vw, 3rem);
+}
+
+.sg-preview-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--sl-color-hairline);
+  margin-bottom: 1.25rem;
+}
+
+.sg-preview-name {
+  margin: 0;
+  font-size: var(--sl-text-h4);
+  font-weight: 600;
+  color: var(--sl-color-white);
+}
+
+.sg-preview-meta {
+  font-size: var(--sl-text-sm);
+  color: var(--sl-color-gray-3);
+}
+
+.sg-gallery {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+}
+
+@media (min-width: 60rem) {
+  .sg-gallery {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.8fr);
+    gap: 1.5rem;
+  }
+}
+
+.sg-shot {
+  margin: 0;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 0.5rem;
+  background: var(--sl-color-bg);
+  overflow: hidden;
+}
+
+.sg-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.sg-shot figcaption {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+  padding: 0.6rem 0.85rem;
+  border-top: 1px solid var(--sl-color-hairline);
+  font-size: var(--sl-text-xs);
+  color: var(--sl-color-gray-3);
+}
+
+.sg-shot-idx {
+  color: var(--sl-color-text-accent);
+}
+
+.sg-shot--tall {
+  width: 100%;
+  max-width: 22rem;
+  justify-self: center;
+}
+
+/* ---------- 下载弹窗 ---------- */
+
+dialog.dl-dialog {
+  width: min(680px, calc(100vw - 2rem));
+  max-height: min(85vh, 760px);
+  margin: auto;
+  inset: 0;
+  padding: 0;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 0.75rem;
+  background: var(--sl-color-bg);
+  box-shadow: 0 24px 60px rgb(0 0 0 / 0.35);
+  color: var(--sl-color-text);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+dialog.dl-dialog::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+@keyframes sg-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+dialog.dl-dialog[open] {
+  animation: sg-dialog-in 0.3s ease both;
+}
+
+dialog.dl-dialog::backdrop {
+  background: rgb(0 0 0 / 0.5);
+}
+
+.dl-card {
+  position: relative;
+  padding: clamp(1.25rem, 4vw, 2rem);
+}
+
+.dl-close {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 999rem;
+  background: transparent;
+  color: var(--sl-color-gray-2);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.dl-close:hover {
+  border-color: var(--sl-color-text-accent);
+  color: var(--sl-color-text-accent);
+}
+
+.dl-kicker {
+  margin: 0 0 0.35rem;
+  font-size: var(--sl-text-xs);
+  font-weight: 600;
+  color: var(--sl-color-gray-3);
+}
+
+.dl-card h2 {
+  margin: 0;
+  font-size: var(--sl-text-h3);
+  font-weight: 600;
+  color: var(--sl-color-white);
+}
+
+.dl-ver {
+  margin: 0.5rem 0 0;
+  font-size: var(--sl-text-sm);
+  color: var(--sl-color-text-accent);
+}
+
+.dl-tabs {
+  display: flex;
+  gap: 1.25rem;
+  margin: 1.25rem 0 0;
+  border-bottom: 1px solid var(--sl-color-hairline);
+}
+
+.dl-tab {
+  padding: 0.5rem 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--sl-color-gray-2);
+  font-size: var(--sl-text-sm);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.dl-tab:hover {
+  color: var(--sl-color-white);
+}
+
+.dl-tab.is-on {
+  color: var(--sl-color-text-accent);
+  border-bottom-color: var(--sl-color-text-accent);
+}
+
+.dl-pane {
+  padding-top: 1rem;
+}
+
+.dl-hint {
+  margin: 0 0 0.75rem;
+  font-size: var(--sl-text-sm);
+  color: var(--sl-color-gray-2);
+}
+
+.dl-list {
+  max-height: 40vh;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  font-size: var(--sl-text-sm);
+  color: var(--sl-color-gray-2);
+}
+
+.dl-list::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.dl-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--sl-color-hairline);
+}
+
+.dl-item:last-child {
+  border-bottom: 1px solid var(--sl-color-hairline);
+}
+
+.dl-item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.dl-item-info strong {
+  font-weight: 600;
+  color: var(--sl-color-white);
+}
+
+.dl-item.is-latest .dl-item-info strong {
+  color: var(--sl-color-text-accent);
+}
+
+.dl-item-info span {
+  font-size: var(--sl-text-xs);
+  color: var(--sl-color-gray-3);
+  word-break: break-all;
+}
+
+.dl-item-actions {
+  display: flex;
+  flex: none;
+  gap: 0.5rem;
+}
+
+.dl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 999rem;
+  background: transparent;
+  color: var(--sl-color-white);
+  font-size: var(--sl-text-sm);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.dl-btn:hover {
+  border-color: var(--sl-color-text-accent);
+  color: var(--sl-color-text-accent);
+}
+
+.dl-btn--game,
+.dl-btn--general {
+  border-color: var(--sl-color-text-accent);
+  background: var(--sl-color-text-accent);
+  color: var(--sl-color-black);
+}
+
+.dl-btn--game:hover,
+.dl-btn--general:hover {
+  color: var(--sl-color-black);
+  opacity: 0.9;
+}
+
+.dl-btn--ghost {
+  color: var(--sl-color-gray-2);
+}
+
+.dl-empty {
+  margin: 0;
+  padding: 0.75rem 0;
+  color: var(--sl-color-gray-3);
+}
+
+/* ---------- 无障碍：减少动效 ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.dl-dialog[open] {
+    animation: none !important;
+  }
+}

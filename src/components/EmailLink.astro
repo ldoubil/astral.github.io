@@ -4,6 +4,17 @@ import AmlJumpDialog from './AmlJumpDialog.astro';
 ---
 
 <a
+	href="/getting-started/introduction/"
+	class="aml-invite docs-link"
+	aria-label="打开文档"
+	title="文档"
+>
+	<span class="aml-invite-text">文档</span>
+</a>
+
+<span class="aml-invite-divider" aria-hidden="true"></span>
+
+<a
 	href="https://aml.astral.fan/"
 	class="aml-invite"
 	data-aml-invite
@@ -69,56 +80,36 @@ import AmlJumpDialog from './AmlJumpDialog.astro';
 	.aml-invite {
 		display: inline-flex;
 		align-items: center;
-		gap: 0.35rem;
-		padding: 0;
-		border: 0;
-		border-radius: 0;
-		background: none;
-		box-shadow: none;
-		color: rgba(244, 241, 235, 0.55);
+		gap: 0.25rem;
+		padding: 0.5em;
+		margin: -0.5em;
+		color: var(--sl-color-gray-2);
+		font-size: var(--sl-text-sm);
 		text-decoration: none;
-		transition: color 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 	}
 
 	.aml-invite:hover,
-	.aml-invite:active {
-		transform: none;
-		background: none;
-		box-shadow: none;
-		color: #ff4d00;
+	.aml-invite:focus-visible {
+		color: var(--sl-color-text-accent);
 	}
 
 	.aml-invite-text {
-		font-family: 'Anybody', 'Noto Sans SC', sans-serif;
-		font-size: 11px;
-		font-weight: 600;
-		letter-spacing: 0.15em;
-		text-transform: uppercase;
 		white-space: nowrap;
 		line-height: 1.1;
 		color: inherit;
 	}
 
 	.aml-invite-arrow {
-		font-size: 11px;
-		font-weight: 600;
 		opacity: 0.7;
-		transform: none;
-		transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-	}
-
-	.aml-invite:hover .aml-invite-arrow {
-		opacity: 1;
-		transform: none;
 		color: inherit;
 	}
 
 	.aml-invite-divider {
 		display: inline-block;
 		width: 1px;
-		height: 1rem;
-		margin-inline: 0.15rem;
-		background: rgba(244, 241, 235, 0.15);
+		height: 1.5rem;
+		margin-inline: 0.5rem;
+		background: var(--sl-color-gray-5);
 		align-self: center;
 		flex-shrink: 0;
 	}
@@ -137,12 +128,8 @@ import AmlJumpDialog from './AmlJumpDialog.astro';
 		justify-content: center;
 		width: 1.75rem;
 		height: 1.75rem;
-		border: 0;
-		border-radius: 0;
-		background: none;
-		color: rgba(244, 241, 235, 0.55);
+		color: var(--sl-color-gray-2);
 		text-decoration: none;
-		transition: color 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 	}
 
 	:global(.social-icons) > a.hd-icon svg {
@@ -162,6 +149,6 @@ import AmlJumpDialog from './AmlJumpDialog.astro';
 
 	:global(.social-icons) > a.hd-icon:hover,
 	:global(.social-icons) > a.hd-icon:focus-visible {
-		color: #ff4d00;
+		color: var(--sl-color-text-accent);
 	}
 </style>

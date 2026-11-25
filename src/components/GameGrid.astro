@@ -1,4 +1,5 @@
 ---
+import { Card, CardGrid } from '@astrojs/starlight/components';
 import data from '../data/games.json';
 
 const games = data.games
@@ -6,18 +7,14 @@ const games = data.games
   .sort((a, b) => a.sort - b.sort);
 ---
 
-<section class="kt-section" id="games">
-  <div class="kt-section-inner">
-    <h2 class="kt-section-title">已适配 <span class="kt-signal">{games.length}</span> 款游戏</h2>
+<section class="sg-section sg-games" id="games">
+  <h2>已适配 {games.length} 款游戏</h2>
 
-    <ul class="kt-games">
-      {games.map((game, index) => (
-        <li class="kt-game">
-          <span class="kt-game-idx">{String(index + 1).padStart(2, '0')}</span>
-          <span class="kt-game-name">{game.name_zh}</span>
-          <span class="kt-game-en">{game.name}</span>
-        </li>
-      ))}
-    </ul>
-  </div>
+  <CardGrid>
+    {games.map((game) => (
+      <Card title={game.name_zh}>
+        <p class="sg-game-en">{game.name}</p>
+      </Card>
+    ))}
+  </CardGrid>
 </section>

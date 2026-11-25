@@ -1,35 +1,30 @@
 ---
+import { LinkButton } from '@astrojs/starlight/components';
 import DownloadDialog from './DownloadDialog.astro';
 import LineFieldLogo from './LineFieldLogo.astro';
 ---
 
-<section class="kt-hero">
-  <div class="kt-hero-inner kt-hero-grid">
-    <div class="kt-hero-copy">
-      <h1 class="kt-hero-title">
-        Astral<br />
-        <span class="kt-accent">Game</span>
-      </h1>
-
-      <p class="kt-hero-lead">
-        开源免费的跨平台联机工具
-      </p>
-
-      <div class="kt-actions">
-        <button type="button" class="kt-btn kt-btn--primary" data-open-game-download>
-          下载 AstralGame
-        </button>
-        <a class="kt-btn" href="/preview/">预览</a>
-        <a
-          class="kt-btn"
-          href="https://github.com/AstralNext/AstralGame"
-          target="_blank"
-          rel="noopener noreferrer"
-        >GitHub ↗</a>
-      </div>
-    </div>
-
+<section class="sg-hero">
+  <div class="sg-hero-logo">
     <LineFieldLogo />
+  </div>
+
+  <div class="sg-hero-copy">
+    <h1 class="sg-hero-title">AstralGame</h1>
+    <p class="sg-hero-tagline">开源免费的跨平台联机工具</p>
+
+    <div class="sg-hero-actions">
+      <LinkButton href="#" variant="primary" data-open-game-download>
+        下载 AstralGame
+      </LinkButton>
+      <LinkButton href="/getting-started/introduction/" variant="secondary">文档</LinkButton>
+      <LinkButton
+        href="https://github.com/AstralNext/AstralGame"
+        variant="minimal"
+        target="_blank"
+        rel="noopener noreferrer"
+      >GitHub ↗</LinkButton>
+    </div>
   </div>
 </section>
 
