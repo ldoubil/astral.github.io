@@ -1,34 +1,90 @@
 ---
-title: 🛠️ 安装
-description: Astral安装教程
+title: 安装
+description: Windows、Android、Linux 的安装步骤
 ---
 
+import { Steps, Aside, Tabs, TabItem } from '@astrojs/starlight/components';
 
-# 一.安卓安装教程
+下载安装包后，按对应平台完成安装。AstralGame 与 Astral 通用版的安装方式相同。
 
-在下载页面下载Android安卓安装包,然后点击下载完成的安装包即可自动跳转安装页面
-![image](/images/安装-1.png)
-# 二.windows安装教程
+<Aside type="note" title="从旧版升级">
+新版与旧版 v2.9.x 是不同的客户端。建议先退出旧版再安装新版；如果两者同时运行，可能出现网卡冲突。旧版可以保留，用于对照旧教程。
+</Aside>
 
-## 1.使用安装包安装：
+<Tabs>
+  <TabItem label="Windows">
+    支持 Windows 10 1903 及以上版本，不支持 Windows 7 / 8.1。
 
-在下载页面下载安装包
-![image](/images/安装-2.png)
-你会得到如下安装包，然后双击运行在打开的窗口右下角连续点击NEXT即可
+    ### 使用安装包
 
-![image](/images/安装-3.png)
+    <Steps>
+    1. 下载 `setup.exe`。
+    2. 双击运行安装程序。
+    3. 按提示选择安装位置，完成安装。
+    4. 从开始菜单或桌面快捷方式启动 Astral。
+    </Steps>
 
-## 2.使用便携版安装：
+    ### 使用便携版
 
-在下载页面下载便携版
-![image](/images/安装-4.png)
-你会得到如下压缩包，请右键进行解压
-![image](/images/安装-5.png)
+    <Steps>
+    1. 下载 `zip` 压缩包。
+    2. 右键解压到独立文件夹。
+    3. 进入解压后的目录，运行可执行文件。
+    </Steps>
 
-随后运行astral.exe即可
-![image](/images/安装-6.png)
+    <Aside type="caution" title="不要直接在压缩包里运行">
+    在压缩包内直接双击程序会以临时目录运行，配置无法正常保存，还可能出现异常。请先完整解压。
+    </Aside>
 
-- 🔴**如果右键并没有解压的选项，请自行百度如何安装压缩软件**！🔴
-- 🔴**注意！请不要在压缩包内直接打开astral程序，否则将会发生奇怪的BUG**！🔴
-# 三.Linux安装教程
-未完待续.........
+    <Aside type="note" title="解压不了">
+    如果右键没有解压选项，说明系统缺少解压软件，先安装 7-Zip 或 Bandizip 等工具。
+    </Aside>
+  </TabItem>
+
+  <TabItem label="Android">
+    <Steps>
+    1. 下载 `apk` 文件。
+    2. 在文件管理器中点击安装包。
+    3. 如果提示禁止安装未知来源应用，按提示前往设置允许当前文件管理器安装应用。
+    4. 返回安装界面，确认安装。
+    5. 打开应用，按提示授予网络权限。
+    </Steps>
+
+    <Aside type="note" title="部分机型">
+    华为 / 荣耀设备需要关闭「纯净模式」；小米设备需要在安全中心允许安装未知应用。安装后建议把 Astral 加入电池优化白名单，避免后台被清理导致断线。
+    </Aside>
+  </TabItem>
+
+  <TabItem label="Linux">
+    ### 使用发行版安装包
+
+    <Steps>
+    1. 按发行版下载 `deb`（Debian / Ubuntu）或 `rpm`（Fedora / CentOS）。
+    2. 使用包管理器安装，例如 `sudo dpkg -i astral-*.deb` 或 `sudo rpm -i astral-*.rpm`。
+    3. 从应用菜单启动，或在终端运行对应命令。
+    </Steps>
+
+    ### 使用 tar.gz
+
+    ```bash
+    tar -xzf astral-linux-x64.tar.gz
+    cd astral-linux-x64
+    chmod +x astral
+    ./astral
+    ```
+
+    <Aside type="note" title="依赖缺失">
+    Ubuntu / Debian 可以安装基础依赖：`sudo apt install libgtk-3-0 libssl3 libcurl4`。不同发行版的包名略有差异，按报错提示补装即可。
+    </Aside>
+  </TabItem>
+</Tabs>
+
+## 安装后检查
+
+1. 应用能正常启动，界面显示「未连接」。
+2. Windows 首次启动时允许其创建虚拟网卡；如果被安全软件拦截，请将 Astral 加入信任列表。
+3. 进入 [基础设置](/quick-start/basic-settings/) 完成防火墙、用户名与服务器配置。
+
+<Aside type="tip" title="安装失败">
+如果安装过程中被系统或安全软件拦截，查看 [安装问题](/troubleshooting/installation-issues/)。
+</Aside>

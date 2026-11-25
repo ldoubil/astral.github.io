@@ -1,262 +1,136 @@
 ---
-title: 🛠️ 安装问题
-description: 解决 Astral 安装过程中遇到的各种问题
-sidebar:
-  order: 1
+title: 安装问题
+description: Windows、Android、Linux 安装失败的常见原因与处理
 ---
 
 import { Steps, Aside, Tabs, TabItem, Card, CardGrid } from '@astrojs/starlight/components';
 
-安装 Astral 时可能遇到的常见问题及解决方案。
-
-## 🚨 常见安装错误
+## 常见情况
 
 <CardGrid>
-  <Card title="📱 Android 安装失败" icon="warning">
-    APK 文件无法安装或安装中断
+  <Card title="Android 无法安装">
+    提示禁止安装未知来源应用，或安装中断
   </Card>
-  <Card title="🪟 Windows 安装阻止" icon="shield">
-    系统安全软件阻止安装
+  <Card title="Windows 被拦截">
+    Defender 或安全软件阻止下载与安装
   </Card>
-  <Card title="🐧 Linux 权限问题" icon="lock">
-    AppImage 文件无执行权限
+  <Card title="Linux 无法运行">
+    缺少依赖，或文件没有执行权限
   </Card>
-  <Card title="🔒 数字签名验证失败" icon="certificate">
-    文件完整性检查失败
+  <Card title="安装后无法启动">
+    双击图标没有反应，或启动后立即退出
   </Card>
 </CardGrid>
 
-## 📱 Android 安装问题
+## Android
 
-### 问题1：无法安装 APK
+### 无法安装 APK
 
-<Tabs>
-  <TabItem label="症状描述">
-    - 点击 APK 文件没有反应
-    - 提示"出于安全考虑，您的手机已设置为阻止安装未知来源的应用"
-    - 安装过程中出现错误
-  </TabItem>
+<Steps>
+1. 在设置中允许当前文件管理器安装未知来源应用。
+2. 确认存储空间充足。
+3. 删除旧安装包，从官方渠道重新下载。
+4. 重启设备后重试。
+</Steps>
 
-  <TabItem label="解决方案">
-    <Steps>
-    1. **启用未知来源安装**
-       - 打开"设置"
-       - 找到"未知来源"选项并启用
-       - 或者在安装时选择"仍要安装"
+### 安装后无法启动
 
-    2. **检查存储空间**
-       - 确保设备有足够的存储空间
-       - 清理不必要的文件和应用
+- 确认系统版本满足要求。
+- 进入「设置 → 应用 → Astral → 存储」，清除数据后重试。
+- 检查网络与存储权限是否已授予。
+- 把 Astral 加入电池优化白名单。
 
-    3. **重新下载 APK**
-       - 删除已下载的 APK 文件
-       - 从官方渠道重新下载
-       - 检查文件完整性
+### 特定机型
 
-    4. **重启设备**
-       - 完全关机后重新启动
-    </Steps>
-  </TabItem>
-</Tabs>
+| 机型 | 处理 |
+| --- | --- |
+| 华为 / 荣耀 | 关闭纯净模式，允许安装，加入受保护应用 |
+| 小米 / Redmi | 关闭 MIUI 优化，在安全中心允许安装未知应用，开启自启动 |
+| OPPO / OnePlus | 允许安装未知应用，关闭应用冻结，授予后台运行权限 |
 
-### 问题2：安装后无法启动
+## Windows
 
-**症状**：应用安装成功但点击图标无反应
+### Defender 或安全软件拦截
 
-**解决方案**：
-- 📋 **检查系统版本**：确保 Android 版本兼容
-- 🔄 **清除应用数据**：设置 → 应用管理 → Astral → 存储 → 清除数据
-- 🛡️ **检查权限设置**：确保应用有必要的网络和存储权限
-- 🔋 **电池优化**：将 Astral 添加到电池优化白名单
+<Steps>
+1. 打开 Windows 安全中心 → 病毒和威胁防护 → 管理设置。
+2. 临时关闭实时保护。
+3. 把 Astral 的安装包与安装目录加入排除项。
+4. 如果文件已被隔离，在保护历史记录中恢复。
+5. 安装完成后重新开启实时保护，并把 Astral 加入信任列表。
+</Steps>
 
-### 问题3：特定设备兼容性
+<Aside type="caution" title="不要长期关闭防护">
+只在安装阶段临时关闭，完成后立即恢复，并把 Astral 加入白名单即可。
+</Aside>
 
-**华为/荣耀设备**：
-- 关闭"纯净模式"
-- 在应用管理中允许安装
-- 添加到受保护应用列表
+### 系统版本不满足
 
-**小米设备**：
-- 关闭 MIUI 优化
-- 在安全中心允许安装未知应用
-- 设置自启动权限
+- 最低要求 Windows 10 version 1903。
+- 不支持 Windows 7 与 Windows 8.1。
+- 用 `winver` 查看当前版本。
 
-**OPPO/OnePlus 设备**：
-- 开启"允许安装未知应用"
-- 关闭应用冻结功能
-- 设置后台运行权限
+### 便携版双击无反应
 
-## 🪟 Windows 安装问题
+1. 确认已完整解压，不要在压缩包内直接运行。
+2. 右键选择「以管理员身份运行」。
+3. 文件属性中如果显示「此文件来自其他计算机」，勾选解除锁定。
+4. 移动到不含中文和特殊字符的路径，最好不在 C 盘。
+5. 检查安全软件是否拦截。
 
-### 问题1：Windows Defender 拦截
+### 创建桌面快捷方式
 
-<Tabs>
-  <TabItem label="症状">
-    - 下载时提示"此文件可能对您的设备有害"
-    - 安装时被 Windows Defender 阻止
-    - 提示"应用已被管理员阻止"
-  </TabItem>
+右键可执行文件，选择「发送到 → 桌面快捷方式」。
 
-  <TabItem label="解决方案">
-    <Steps>
-    1. **临时关闭实时保护**
-       - 打开 Windows 安全中心
-       - 病毒和威胁防护 → 管理设置
-       - 临时关闭实时保护
+## Linux
 
-    2. **添加到排除列表**
-       - 病毒和威胁防护 → 管理设置
-       - 添加或删除排除项
-       - 添加文件或文件夹排除
+### deb / rpm 安装失败
 
-    3. **从下载历史恢复**
-       - 打开 Edge 或 Chrome 下载历史
-       - 找到被拦截的文件
-       - 选择"保留"或"恢复"
-    </Steps>
-  </TabItem>
-</Tabs>
+```bash
+# Debian / Ubuntu
+sudo dpkg -i astral-*.deb
+sudo apt -f install
 
-### 问题2：兼容性问题
-
-**Windows 版本要求**：
-- **最低要求**：Windows 10 version 1903
-- **推荐版本**：Windows 10 version 2004 或更高
-- **不支持**：Windows 7、Windows 8.1
-
-**解决步骤**：
-```powershell
-# 检查 Windows 版本
-winver
-
-# 检查系统架构
-systeminfo | findstr "系统类型"
-
-# 更新 Windows
-前往微软官方更新[win10](https://www.microsoft.com/zh-cn/software-download/windows10)或者[win11](https://www.microsoft.com/zh-cn/software-download/windows11)系统
+# Fedora / CentOS
+sudo rpm -i astral-*.rpm
 ```
 
-### 问题3：便携版运行问题
+依赖缺失时，按报错提示安装对应包。Ubuntu / Debian 常用依赖：
 
-**症状**：解压后双击 exe 文件无反应
+```bash
+sudo apt update
+sudo apt install libgtk-3-0 libssl3 libcurl4
+```
 
-**解决方案**：
-- 📁 **完整解压**：确保完全解压，不要在压缩包内直接运行
-- 🛡️ **管理员权限**：右键选择"以管理员身份运行"
-- 🔐 **文件权限**：检查文件是否被标记为"阻止"
-- 📁 **路径问题**：避免放在包含中文或特殊字符的路径下,尝试移动到除C盘以外的磁盘
+### tar.gz 无法运行
 
-## 🐧 Linux 安装问题
+```bash
+tar -xzf astral-linux-x64.tar.gz
+cd astral-linux-x64
+chmod +x astral
+./astral
+```
 
-### 问题1：AppImage 无法执行
+<Aside type="note" title="缺少库文件">
+用 `ldd ./astral | grep "not found"` 查看缺少的库，再到发行版仓库中安装对应包。
+</Aside>
 
-<Tabs>
-  <TabItem label="权限问题">
-    **症状**：双击 AppImage 文件没有反应
+## 安全软件兼容性
 
-    **解决方案**：
-    ```bash
-    # 添加执行权限
-    chmod +x astral-*.AppImage
+| 软件 | 设置位置 |
+| --- | --- |
+| 360 安全卫士 | 信任与阻止 → 信任列表 → 添加 Astral |
+| 腾讯电脑管家 | 病毒查杀 → 信任区 → 添加文件或文件夹 |
+| 火绒安全 | 防护中心 → 访问控制 → 信任列表 |
+| 卡巴斯基 | 威胁和排除项 → 添加排除项 |
+| McAfee | 实时扫描 → 排除的文件和文件夹 |
 
-    # 运行应用
-    ./astral-*.AppImage
+## 仍然无法解决
 
-    # 如果还有问题，尝试
-    sudo ./astral-*.AppImage
-    ```
-  </TabItem>
+1. 在 GitHub Issues 中搜索是否已有相同问题。
+2. 收集系统版本、设备型号、错误截图与操作步骤。
+3. 到交流群反馈，或提交新的 Issue。
 
-  <TabItem label="依赖缺失">
-    **症状**：运行时提示缺少库文件
-
-    **Ubuntu/Debian**：
-    ```bash
-    # 更新包管理器
-    sudo apt update
-
-    # 安装基础依赖
-    sudo apt install libglib2.0-0 libxcb-xinerama0 libgl1-mesa-glx
-
-    # 安装 GTK 依赖
-    sudo apt install libgtk-3-0 libgdk-pixbuf2.0-0
-
-    # 安装网络库
-    sudo apt install libssl1.1 libcurl4
-    ```
-
-    **CentOS/RHEL**：
-    ```bash
-    # 启用 EPEL 仓库
-    sudo yum install epel-release
-
-    # 安装依赖
-    sudo yum install glib2 libxcb gtk3 openssl-libs libcurl
-    ```
-  </TabItem>
-</Tabs>
-
-### 问题2：系统集成问题
-
-**创建桌面快捷方式**：
-在根目录右键Astral.exe选择创建快捷方式，并将快捷方式移动到桌面即可
-
-## 🛡️ 安全软件兼容性
-
-### 常见安全软件设置
-
-<CardGrid>
-  <Card title="🔒 360 安全卫士" icon="shield">
-    - 信任与阻止 → 信任列表 → 添加 Astral
-    - 关闭"下载保护"中的过度拦截
-  </Card>
-  
-  <Card title="🛡️ 腾讯电脑管家" icon="shield">
-    - 病毒查杀 → 信任区 → 添加文件/文件夹
-    - 实时防护 → 自定义白名单
-  </Card>
-  
-  <Card title="🔐 卡巴斯基" icon="shield">
-    - 威胁和排除项 → 排除项 → 添加排除项
-    - 网络攻击防护 → 应用程序网络活动
-  </Card>
-  
-  <Card title="🛡️ McAfee" icon="shield">
-    - 实时扫描 → 排除的文件和文件夹
-    - 防火墙 → 程序权限 → 允许 Astral
-  </Card>
-</CardGrid>
-
-## 📞 获取进一步帮助
-
-如果以上方法都无法解决问题：
-
-1. **🔍 搜索已知问题**
-   - 查看 GitHub Issues
-   - 搜索社区讨论
-
-2. **📋 收集诊断信息**
-   - 操作系统版本
-   - 设备型号和配置
-   - 错误信息截图
-   - 操作步骤记录
-
-3. **💬 寻求社区帮助**
-   - 加入 QQ 群：1049477790
-   - 在 GitHub 提交 Issue
-   - 在社区论坛发帖求助
-
-4. **📝 提供详细信息**
-   - 问题重现步骤
-   - 期望的结果
-   - 实际发生的情况
-   - 已尝试的解决方法
-
----
-
-<Aside type="tip" title="预防建议">
-- 从官方渠道下载软件
-- 定期更新操作系统
-- 配置适当的安全软件白名单
-- 保留安装包以备重新安装
+<Aside type="tip" title="下载来源">
+优先从本站下载页或官方 GitHub Release 获取安装包，避免使用来源不明的二次打包版本。
 </Aside>

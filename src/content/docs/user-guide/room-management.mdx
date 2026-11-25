@@ -1,174 +1,85 @@
 ---
-title: 🏠 房间管理
-description: 深入了解房间的创建、配置和管理
-sidebar:
-  order: 2
+title: 房间管理
+description: 房间类型、成员状态、IP 分配与日常维护
 ---
 
-import { Aside, Steps, Card, CardGrid } from '@astrojs/starlight/components';
+import { Aside, Steps, LinkButton } from '@astrojs/starlight/components';
 
-房间是 Astral 的核心功能，掌握房间管理技巧能让您更好地使用网络功能。
+房间是 Astral 的核心。每个房间都是一个独立的虚拟局域网，不同房间之间互相隔离。
 
-<div style="text-align: center; margin: 2rem 0;">
-  <a href="astral://room?code=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYXRhIjoiSDRzSUFBQUFBQUFBQ2lYS1BVN0RNQmdHNEx1OHM0M3krVGYyRlpCNmdhcUQyM3l1T2ppSjdOQ3FxdGdZa0JnWmtCQXpKMkRuTmhSdWdSRFAvRnd3cHNLSStINTZ2ejYvWFY4ZnZoNC9mMTQrSU1EanJwN25oUWZFcGQ2eFFKMm1zdnJmZlVjbTc3eVRUTDJTSnBPUndTZ3JReUJsbk10T3V4NENjMnJ0Tk5VQkVZcEM2TGVhSmFXVXBYSGF5MjJudlF4cVVKNXk4ajU0Q0N4cDN4RFhHNEhDcmFVOTMvSVpFUkE0Y20ySGFVUUUzWFIvODFDNExhbk1pT1F0V1cwdE9hUDkvUytoNFNCbzB3QUFBQT09Iiwicm9vbV90eXBlIjoiZW5jcnlwdGVkIiwiYXBwX3ZlcnNpb24iOiIxLjAiLCJpYXQiOjE3NTE1MzU1MTYsImV4cCI6MTc1NDEyNzUxNiwiaXNzIjoiYXN0cmFsX2FwcCJ9.5yszQNnTOCjZhdEJW0UyvFVwthQy5Lm3pWLQdOyiRMU" 
-     style="display: inline-block; padding: 12px 24px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; text-decoration: none; border-radius: 8px; font-weight: 600; font-size: 1.1em; box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3); transition: all 0.3s ease; border: none;"
-     onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 20px rgba(102, 126, 234, 0.4)'"
-     onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 12px rgba(102, 126, 234, 0.3)'">
-    🚀 一键加入演示房间
-  </a>
-</div>
+<LinkButton href="astral://room?code=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYXRhIjoiSDRzSUFBQUFBQUFBQ2lYS1BVN0RNQmdHNEx1OHM0M3krVGYyRlpCNmdhcUQyM3l1T2ppSjdOQ3FxdGdZa0JnWmtCQXpKMkRuTmhSdWdSRFAvRnd3cHNLSStINTZ2ejYvWFY4ZnZoNC9mMTQrSU1EanJwN25oUWZFcGQ2eFFKMm1zdnJmZlVjbTc3eVRUTDJTSnBPUndTZ3JReUJsbk10T3V4NENjMnJ0Tk5VQkVZcEM2TGVhSmFXVXBYSGF5MjJudlF4cVVKNXk4ajU0Q0N4cDN4RFhHNEhDcmFVOTMvSVpFUkE0Y20ySGFVUUUzWFIvODFDNExhbk1pT1F0V1cwdE9hUDkvUytoNFNCbzB3QUFBQT09Iiwicm9vbV90eXBlIjoiZW5jcnlwdGVkIiwiYXBwX3ZlcnNpb24iOiIxLjAiLCJpYXQiOjE3NTE1MzU1MTYsImV4cCI6MTc1NDEyNzUxNiwiaXNzIjoiYXN0cmFsX2FwcCJ9.5yszQNnTOCjZhdEJW0UyvFVwthQy5Lm3pWLQdOyiRMU" variant="secondary">一键加入演示房间</LinkButton>
 
-## 🎯 房间概念深入理解
+## 房间类型
 
-<CardGrid>
-  <Card title="🌐 虚拟局域网" icon="puzzle">
-    每个房间创建一个独立的虚拟局域网环境
-  </Card>
-  <Card title="🔐 访问控制" icon="shield">
-    通过房间号和密码控制谁可以加入
-  </Card>
-  <Card title="📡 网络隔离" icon="star">
-    不同房间之间完全隔离，确保安全性
-  </Card>
-  <Card title="⚡ 动态配置" icon="rocket">
-    房间可以随时修改配置和成员管理
-  </Card>
-</CardGrid>
+| 类型 | 加入方式 | 适用 |
+| --- | --- | --- |
+| 普通房间 | 房间号加密码 | 朋友之间固定联机 |
+| 保护房间 | 仅分享码 | 需要隐藏房间号与密码 |
 
-## 🛠️ 高级房间配置
+保护模式会加密房间信息，常规的房间号加密码方式无法进入，只能通过分享码加入。
 
-### 房间类型选择
-
-**普通房间**
-- 🔓 房间信息可见
-- 📱 可通过房间号直接加入
-- 💡 适合公开的协作环境
-
-**保护房间**
-- 🔒 房间信息加密隐藏
-- 📊 只能通过分享码加入
-- 🛡️ 提供更高的安全性
-
-### 详细配置参数
+## 配置项
 
 <Steps>
-1. **基本信息设置**
-   - **房间名称**：用于区分别的房间
-   - **房间号**：可以是数字、字母或组合
-
-2. **安全设置**
-   - **访问密码**：设置复杂密码提高安全性
-   - **保护模式**：启用加密保护
-
-3. **网络配置**
-   - **IP地址段**：自定义虚拟网络地址范围
+1. **基本信息**：房间名称仅用于自己识别；房间号是加入凭据，不要使用过于简单的字符串。
+2. **安全设置**：可选的房间密码；需要更高安全性时开启保护模式。
+3. **网络配置**：默认使用 `10.126.126.0/24` 网段，一般无需修改。
 </Steps>
 
-## 👥 成员管理
+<Aside type="caution" title="修改房间号等于换房间">
+房间号或密码变更后，原成员需要按新信息重新添加房间。修改前先通知成员。
+</Aside>
 
-### 查看成员状态
-在房间页面可以查看：
-- 📱 **设备名称**：成员的设备名称
-- 🌐 **IP地址**：在虚拟网络中的地址
-- 📊 **连接状态**：在线/离线状态
-- 📡 **网络质量**：延迟和丢包状况
+## 成员状态
 
-### 成员权限管理
-- 👑 **房主权限**：完全控制房间设置
-- 👤 **普通成员**：只能连接和使用网络
+房间页面会显示每位成员的用户名、虚拟 IP、在线状态、延迟与丢包。房主拥有房间配置权限，普通成员只能连接和使用网络。
 
-## 🔧 房间网络配置
+## IP 与端口
 
-### IP地址分配
-```
-默认网段：10.126.126.0/24
-- 房主通常获得：10.126.126.1
-- 成员依次分配：10.126.126.2、10.126.126.3...
-- 广播地址：10.126.126.255**（256和257以此往后推的所有地址不可用）**
-```
+默认网段：`10.126.126.0/24`
 
-### 端口管理
-- **游戏端口**：25565（Minecraft）、27015（Steam游戏）
-- **文件共享**：445（SMB）、21（FTP）
-- **远程桌面**：3389（RDP）、5900（VNC）
-- **自定义端口**：根据应用需求配置
+- 房主通常获得 `10.126.126.1`
+- 其他成员依次为 `10.126.126.2`、`10.126.126.3`
+- `.255` 为广播地址，不可分配；后续地址超出网段后不可用
 
-## 📊 房间监控与诊断
+常见应用端口：
 
-### 连接质量监控
-- **延迟监控**：实时查看网络延迟
-- **丢包率**：监控数据传输质量
-- **带宽使用**：查看网络流量情况
-- **连接稳定性**：评估网络连接可靠性
+| 用途 | 端口 |
+| --- | --- |
+| Minecraft | 25565 |
+| Steam 游戏 | 27015 |
+| SMB 文件共享 | 445 |
+| FTP | 21 |
+| RDP | 3389 |
+| VNC | 5900 |
 
-### 问题诊断工具
-```bash
-# 测试连通性
-ping 10.126.126.1
+## 日常维护
 
-# 检查路由
-tracert 10.126.126.1
+- 为不同用途创建不同房间，名称写清楚用途。
+- 定期删除不再使用的房间。
+- 成员变动后检查成员列表。
+- 出现延迟问题时优先检查服务器与「延迟优先」设置。
 
-# 端口测试
-telnet 10.126.126.1 25565
-```
+## 常见问题
 
-## 🔄 房间生命周期管理
+**无法加入房间**
 
-### 房间创建最佳实践
-1. **规划阶段**
-   - 确定房间用途和参与人数
-   - 选择合适的服务器
-   - 制定命名规范
+1. 核对房间号与密码。
+2. 确认与房主使用同一台服务器。
+3. 确认防火墙已关闭。
 
-2. **配置阶段**
-   - 设置有意义的房间名称
-   - 配置适当的防火墙策略
-   - 测试网络连通性
+**成员互相看不见**
 
-3. **使用阶段**
-   - 定期检查成员状态
-   - 监控网络性能
-   - 及时处理连接问题
+1. 检查所有成员是否选择了相同服务器。
+2. 尝试断开重连或重启客户端。
+3. 查看 [连接问题](/troubleshooting/connection-issues/)。
 
-### 房间维护
-- 🧹 **定期清理**：删除不再使用的房间
-- 🔄 **配置更新**：根据需求更新
-- 👥 **成员管理**：定期审查成员列表
-- 📊 **性能优化**：启用延迟优先
+**延迟过高**
 
-## 🛡️ 安全最佳实践
+1. 换用更近的服务器。
+2. 开启「延迟优先」。
+3. 检查本地网络质量，优先使用有线连接。
 
-### 密码策略
-- 📏 **长度要求**：至少8位字符
-- 🔀 **复杂性**：包含数字、字母和符号
-- 🔄 **定期更换**：定期更新房间密码
-- 🚫 **避免泄露**：不在公开场所讨论密码
-
-## 🚨 常见问题处理
-
-### 房间连接问题
-1. **无法加入房间**
-   - 检查房间号和密码
-   - 确认服务器选择一致
-   - 验证网络连接状态
-
-2. **成员看不见彼此**
-   - 检查防火墙设置
-   - 尝试重新连接
-   - 更换服务器测试
-   - 尝试重启软件
-
-3. **网络延迟过高**
-   - 选择更近的服务器
-   - 检查本地网络质量
-   - 启用延迟优先选项
-
----
-
-<Aside type="tip" title="房间管理技巧">
-- 为不同用途创建不同的房间
-- 使用有意义的命名方式便于管理
-- 定期清理不活跃的房间
-- 保存重要房间的房间号和密码信息
+<Aside type="tip" title="保存房间信息">
+重要房间的房间号、密码和所用服务器建议单独记录。更换设备后重新添加会用到。
 </Aside>
