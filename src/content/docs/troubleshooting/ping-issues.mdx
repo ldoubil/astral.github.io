@@ -14,9 +14,9 @@ import { Aside } from '@astrojs/starlight/components';
 
 ## 2. 确认双方都已连接
 
-- 双方都应在房间页面显示「已连接」。
+- 双方房间页面都能看到对方的成员卡片。
 - 确认双方在同一个房间，并使用同一台服务器。
-- 确认房间号与密码一致。
+- 确认双方都不是「未分配 IP」，未分配时虚拟网卡没有建起来。
 
 ## 3. 检查防火墙
 
@@ -35,14 +35,20 @@ import { Aside } from '@astrojs/starlight/components';
 ## 5. 检查路由与网卡
 
 ```bash
+# Windows
 tracert 10.126.126.1
 ipconfig /all
 route print
+
+# Linux
+tracepath 10.126.126.1
+ip addr
+ip route
 ```
 
 - 查看数据包在哪一跳被阻断。
-- 确认虚拟网卡已创建并启用。
-- 多网卡环境下，确认 Astral 绑定到了正确的物理网卡。
+- 确认虚拟网卡已创建并启用：Linux 用 `ip addr`，Windows 在「网络适配器」里查看。
+- 多网卡环境下，暂时关闭其他虚拟网卡后重试。
 
 ## 6. 排查软件冲突
 

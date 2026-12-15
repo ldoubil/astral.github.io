@@ -1,53 +1,71 @@
 ---
 title: 房间管理
-description: 房间类型、成员状态、IP 分配与日常维护
+description: 房间页面、房间码、成员状态与虚拟 IP 的日常维护
 ---
 
-import { Aside, Steps, LinkButton } from '@astrojs/starlight/components';
+import { Aside, Steps } from '@astrojs/starlight/components';
 
 房间是 Astral 的核心。每个房间都是一个独立的虚拟局域网，不同房间之间互相隔离。
 
-<LinkButton href="astral://room?code=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYXRhIjoiSDRzSUFBQUFBQUFBQ2lYS1BVN0RNQmdHNEx1OHM0M3krVGYyRlpCNmdhcUQyM3l1T2ppSjdOQ3FxdGdZa0JnWmtCQXpKMkRuTmhSdWdSRFAvRnd3cHNLSStINTZ2ejYvWFY4ZnZoNC9mMTQrSU1EanJwN25oUWZFcGQ2eFFKMm1zdnJmZlVjbTc3eVRUTDJTSnBPUndTZ3JReUJsbk10T3V4NENjMnJ0Tk5VQkVZcEM2TGVhSmFXVXBYSGF5MjJudlF4cVVKNXk4ajU0Q0N4cDN4RFhHNEhDcmFVOTMvSVpFUkE0Y20ySGFVUUUzWFIvODFDNExhbk1pT1F0V1cwdE9hUDkvUytoNFNCbzB3QUFBQT09Iiwicm9vbV90eXBlIjoiZW5jcnlwdGVkIiwiYXBwX3ZlcnNpb24iOiIxLjAiLCJpYXQiOjE3NTE1MzU1MTYsImV4cCI6MTc1NDEyNzUxNiwiaXNzIjoiYXN0cmFsX2FwcCJ9.5yszQNnTOCjZhdEJW0UyvFVwthQy5Lm3pWLQdOyiRMU" variant="secondary">一键加入演示房间</LinkButton>
+## 房间页面结构
 
-## 房间类型
+| 区域 | 内容 |
+| --- | --- |
+| 标题栏 | 「游戏名 · 成员 N」，「详细 / 简洁」显示开关 |
+| 成员列表 | 每位成员的昵称、地区与运营商、系统、虚拟 IP、测速状态 |
+| 房间卡片 | 游戏封面、房间码、收藏、分享、离开 |
 
-| 类型 | 加入方式 | 适用 |
-| --- | --- | --- |
-| 普通房间 | 房间号加密码 | 朋友之间固定联机 |
-| 保护房间 | 仅分享码 | 需要隐藏房间号与密码 |
+「详细」模式会显示地区、运营商、系统与虚拟 IP；切到「简洁」只保留昵称与 IP，人多时更清爽。
 
-保护模式会加密房间信息，常规的房间号加密码方式无法进入，只能通过分享码加入。
+## 房间码与邀请
 
-## 配置项
+- 房间码是 6 位字符，显示在房间卡片上，点右侧图标即可复制。
+- 「分享」会生成邀请链接，形如 `https://next.astral.fan/j?c=房间码`。
+- 短码服务不可用时，客户端会自动改用离线邀请链接，内容更长但同样能加入。
+- 房间码会缓存在本机约 30 天，重新加入时输入同一个短码即可。
 
-<Steps>
-1. **基本信息**：房间名称仅用于自己识别；房间号是加入凭据，不要使用过于简单的字符串。
-2. **安全设置**：可选的房间密码；需要更高安全性时开启保护模式。
-3. **网络配置**：默认使用 `10.126.126.0/24` 网段，一般无需修改。
-</Steps>
-
-<Aside type="caution" title="修改房间号等于换房间">
-房间号或密码变更后，原成员需要按新信息重新添加房间。修改前先通知成员。
+<Aside type="note" title="没有房间号与密码">
+新版房间不需要手动填写房间号与密码，也不再区分「普通房间 / 保护房间」。凭据都打包在房间码与邀请链接里。
 </Aside>
 
-## 成员状态
+## 收藏与自动进入
 
-房间页面会显示每位成员的用户名、虚拟 IP、在线状态、延迟与丢包。房主拥有房间配置权限，普通成员只能连接和使用网络。
+<Steps>
+1. 在房间页面点击书签图标收藏房间，或在加入时选「收藏并加入」。
+2. 打开「收藏」页面可以搜索、查看房间所属游戏，点击即可重新进入。
+3. 想在启动后自动进入某个房间，到「设置 → 应用 → 启动后自动进入房间」，从收藏里选择。
+</Steps>
 
-## IP 与端口
+收藏页为空时显示「还没有收藏的房间」，点「去联机页」回到主界面创建或加入。
 
-默认网段：`10.126.126.0/24`
+## 虚拟 IP
 
-- 房主通常获得 `10.126.126.1`
-- 其他成员依次为 `10.126.126.2`、`10.126.126.3`
-- `.255` 为广播地址，不可分配；后续地址超出网段后不可用
+默认使用 EasyTier 的 `10.126.126.0/24` 网段，地址由客户端自动分配，以房间页面显示为准。
 
-常见应用端口：
+需要固定地址时：
+
+<Steps>
+1. 进入「设置 → 网络」，关闭「自动分配虚拟 IP」。
+2. 列表里会多出「虚拟IPv4地址」和「虚拟IPv6地址」，点「编辑」填写，例如 `10.1.1.1/24`。
+3. 重新进入房间使设置生效，同一房间内不要与其他成员重复。
+</Steps>
+
+<Aside type="caution" title="改 IP 只影响自己">
+手动设置只改变本机地址，其他成员的地址仍由各自的客户端决定。团队需要固定网段时，提前约定好每台设备的地址。
+</Aside>
+
+## 常见端口
+
+联机时用的是「虚拟 IP + 游戏端口」，端口由游戏决定：
 
 | 用途 | 端口 |
 | --- | --- |
-| Minecraft | 25565 |
-| Steam 游戏 | 27015 |
+| Minecraft（Java 版） | 25565，或「对局域网开放」时随机 |
+| Terraria | 7777 |
+| Valheim | 2456–2458 |
+| ARK | 7778 |
+| Rust | 28015 |
+| CS2 | 27015 |
 | SMB 文件共享 | 445 |
 | FTP | 21 |
 | RDP | 3389 |
@@ -55,31 +73,33 @@ import { Aside, Steps, LinkButton } from '@astrojs/starlight/components';
 
 ## 日常维护
 
-- 为不同用途创建不同房间，名称写清楚用途。
-- 定期删除不再使用的房间。
-- 成员变动后检查成员列表。
-- 出现延迟问题时优先检查服务器与「延迟优先」设置。
+- 为不同用途创建不同房间，游戏名选准确，方便在收藏页区分。
+- 不再使用的房间直接「离开」，房间码过期后自然失效。
+- 成员变动后检查成员列表，确认每个人的虚拟 IP 都不是「未分配」。
+- 出现延迟问题时先换服务器，再考虑「禁用 P2P」对比中继效果。
 
 ## 常见问题
 
-**无法加入房间**
+**房间建好后几秒自动关闭**
 
-1. 核对房间号与密码。
-2. 确认与房主使用同一台服务器。
-3. 确认防火墙已关闭。
+虚拟网卡没创建成功，客户端会回收房间。Linux 检查 `CAP_NET_ADMIN` 授权与 `/dev/net/tun`，Windows 参考 [wintun 报错](/troubleshooting/vm-shi/)。
+
+**成员显示「未分配 IP」**
+
+该成员本机虚拟网卡没建起来，或手动 IP 设置冲突。让对方查看 [网络设置](/user-guide/network-settings/) 里的自动分配与权限状态。
 
 **成员互相看不见**
 
-1. 检查所有成员是否选择了相同服务器。
-2. 尝试断开重连或重启客户端。
+1. 检查所有成员是否启用了同一台服务器。
+2. 断开重连或重启客户端。
 3. 查看 [连接问题](/troubleshooting/connection-issues/)。
 
 **延迟过高**
 
 1. 换用更近的服务器。
-2. 开启「延迟优先」。
-3. 检查本地网络质量，优先使用有线连接。
+2. 用「网络测速」确认本机带宽与延迟是否正常。
+3. 优先使用有线连接。
 
 <Aside type="tip" title="保存房间信息">
-重要房间的房间号、密码和所用服务器建议单独记录。更换设备后重新添加会用到。
+常去的房间建议直接收藏，并把服务器地址单独记一份。换设备后导入服务器列表、重新输入房间码即可恢复。
 </Aside>
