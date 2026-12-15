@@ -1,14 +1,14 @@
 ---
 title: 安装
-description: Windows、Android、Linux 的安装步骤
+description: Windows、Android、Linux 的安装步骤与首次启动设置
 ---
 
 import { Steps, Aside, Tabs, TabItem } from '@astrojs/starlight/components';
 
-下载安装包后，按对应平台完成安装。AstralGame 与 Astral 通用版的安装方式相同。
+下载安装包后，按对应平台完成安装。安装包文件名带版本号，例如 `astral-game-1.8.3-windows-x64-setup.exe`，不同版本的编号会变化。
 
 <Aside type="note" title="从旧版升级">
-新版与旧版 v2.9.x 是不同的客户端。建议先退出旧版再安装新版；如果两者同时运行，可能出现网卡冲突。旧版可以保留，用于对照旧教程。
+新版 AstralGame 与旧版 v2.9.x 是不同的客户端。建议先退出旧版再安装新版；如果两者同时运行，可能出现网卡冲突。旧版可以保留，用于对照旧教程。
 </Aside>
 
 <Tabs>
@@ -18,7 +18,7 @@ import { Steps, Aside, Tabs, TabItem } from '@astrojs/starlight/components';
     ### 使用安装包
 
     <Steps>
-    1. 下载 `setup.exe`。
+    1. 下载 `astral-game-<版本>-windows-x64-setup.exe`。
     2. 双击运行安装程序。
     3. 按提示选择安装位置，完成安装。
     4. 从开始菜单或桌面快捷方式启动 Astral。
@@ -27,9 +27,9 @@ import { Steps, Aside, Tabs, TabItem } from '@astrojs/starlight/components';
     ### 使用便携版
 
     <Steps>
-    1. 下载 `zip` 压缩包。
+    1. 下载 `astral-game-<版本>-windows-x64.zip`。
     2. 右键解压到独立文件夹。
-    3. 进入解压后的目录，运行可执行文件。
+    3. 进入解压后的目录，运行 `astral_game.exe`。
     </Steps>
 
     <Aside type="caution" title="不要直接在压缩包里运行">
@@ -43,7 +43,7 @@ import { Steps, Aside, Tabs, TabItem } from '@astrojs/starlight/components';
 
   <TabItem label="Android">
     <Steps>
-    1. 下载 `apk` 文件。
+    1. 下载 `astral-game-<版本>-android-arm64.apk`。
     2. 在文件管理器中点击安装包。
     3. 如果提示禁止安装未知来源应用，按提示前往设置允许当前文件管理器安装应用。
     4. 返回安装界面，确认安装。
@@ -56,34 +56,71 @@ import { Steps, Aside, Tabs, TabItem } from '@astrojs/starlight/components';
   </TabItem>
 
   <TabItem label="Linux">
-    ### 使用发行版安装包
-
-    <Steps>
-    1. 按发行版下载 `deb`（Debian / Ubuntu）或 `rpm`（Fedora / CentOS）。
-    2. 使用包管理器安装，例如 `sudo dpkg -i astral-*.deb` 或 `sudo rpm -i astral-*.rpm`。
-    3. 从应用菜单启动，或在终端运行对应命令。
-    </Steps>
+    新版同时提供 `tar.gz` 压缩包和 Arch 系的 `pkg.tar.zst` 包，没有 `deb` / `rpm`。
 
     ### 使用 tar.gz
 
+    <Steps>
+    1. 解压到一个固定目录（压缩包内就是程序本体，不会多出一层版本目录）：
+
+       ```bash
+       mkdir -p ~/astral && tar -xzf astral-game-<版本>-linux-x64.tar.gz -C ~/astral
+       ```
+
+    2. 进入目录并赋予执行权限：
+
+       ```bash
+       cd ~/astral
+       chmod +x astral_game
+       ```
+
+    3. 启动程序：
+
+       ```bash
+       ./astral_game
+       ```
+    </Steps>
+
+    可执行文件名是 `astral_game`，同目录下的 `lib/` 与 `data/` 是随包资源，移动程序时要整个目录一起移动。
+
+    ### 使用 Arch 包
+
     ```bash
-    tar -xzf astral-linux-x64.tar.gz
-    cd astral-linux-x64
-    chmod +x astral
-    ./astral
+    sudo pacman -U astral-game-bin-<版本>-1-x86_64.pkg.tar.zst
     ```
 
-    <Aside type="note" title="依赖缺失">
-    Ubuntu / Debian 可以安装基础依赖：`sudo apt install libgtk-3-0 libssl3 libcurl4`。不同发行版的包名略有差异，按报错提示补装即可。
+    <Aside type="caution" title="缺少 libayatana-appindicator3 会直接启动失败">
+      精简桌面或服务器版系统常缺托盘依赖，启动时会报：
+
+      ```text
+      ./astral_game: error while loading shared libraries: libayatana-appindicator3.so.1: cannot open shared object file: No such file or directory
+      ```
+
+      Debian / Ubuntu 安装对应包即可：
+
+      ```bash
+      sudo apt install libayatana-appindicator3-1
+      ```
+
+      其他常见缺失项为 EGL 与 GTK 运行库，包名分别为 `libegl1`、`libgtk-3-0`。
     </Aside>
   </TabItem>
 </Tabs>
 
+## 首次启动
+
+<Steps>
+1. 首次启动会弹出「完善你的资料」：填写昵称（会显示给同一房间的玩家），可点击头像裁剪上传，支持最大 2MB 的图片。选择「稍后再说」也能进入主界面，之后在 [设置](/quick-start/basic-settings/) 里随时修改。
+2. Linux 上还会弹出「需要网络权限」：创建虚拟网卡需要 `CAP_NET_ADMIN` 权限。点击「立即授权」会弹出系统密码框；选择「以后再说」会进入主界面，但进入房间后容易拿不到虚拟 IP。详见 [Linux 虚拟网卡与权限](/troubleshooting/linux-permissions/)。
+3. 进入主界面后，左下角会显示当前版本号与系统信息，方便反馈问题时对照。
+</Steps>
+
 ## 安装后检查
 
-1. 应用能正常启动，界面显示「未连接」。
+1. 应用能正常启动，主界面右下角能看到「创建」与「加入」。
 2. Windows 首次启动时允许其创建虚拟网卡；如果被安全软件拦截，请将 Astral 加入信任列表。
-3. 进入 [基础设置](/quick-start/basic-settings/) 完成防火墙、用户名与服务器配置。
+3. Linux 在「设置 → 网络 → 虚拟网卡权限」中应显示已具备 `CAP_NET_ADMIN`。
+4. 至少添加一台可用服务器，否则创建房间后无法组网，见 [基础设置](/quick-start/basic-settings/)。
 
 <Aside type="tip" title="安装失败">
 如果安装过程中被系统或安全软件拦截，查看 [安装问题](/troubleshooting/installation-issues/)。

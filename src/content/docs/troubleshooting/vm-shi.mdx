@@ -7,6 +7,10 @@ import { Steps, Aside, Card } from '@astrojs/starlight/components';
 
 启动 Astral 时如果卡在连接中，并提示 `Creating adapter timedout`，通常不是 Astral 本身的问题，而是系统里残留的虚拟网卡或注册表项与 wintun 冲突。
 
+<Aside type="note" title="新版提示文案可能不同">
+新版客户端创建虚拟网卡失败时，界面提示多为「虚拟网卡（TUN）创建失败」或房间几秒后自动关闭。判断方法与本文一致：先确认 wintun 适配器能不能正常创建。
+</Aside>
+
 ## 问题现象
 
 - 客户端提示 `Creating adapter timedout`。
