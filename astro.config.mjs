@@ -162,6 +162,7 @@ export default defineConfig({
 				items: [
 					{ label: '安装问题', link: '/troubleshooting/installation-issues/' },
 					{ label: '连接问题', link: '/troubleshooting/connection-issues/' },
+					{ label: 'Linux 虚拟网卡与权限', link: '/troubleshooting/linux-permissions/' },
 					{ label: 'NAT 类型说明', link: '/troubleshooting/nat-types/' },
 					{ label: '解决 wintun "Creating adapter timedout" 错误', link: '/troubleshooting/vm-shi/' },
 					{ label: 'Ping 不通', link: '/troubleshooting/ping-issues/' },

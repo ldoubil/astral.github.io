@@ -1,0 +1,106 @@
+---
+title: Linux 虚拟网卡与权限
+description: Linux 上授权 CAP_NET_ADMIN、检查 /dev/net/tun 与补齐运行库
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Linux 上创建虚拟网卡需要管理员权限。权限没给到客户端时，房间能建起来，但成员会一直显示「未分配 IP」，几秒后房间还会被自动关闭。
+
+## 典型现象
+
+- 首次启动弹出「需要网络权限」，提示缺少 `CAP_NET_ADMIN`。
+- 房间页面里自己那一行显示「未分配 IP」。
+- 房间创建后几秒自动退出，回到主界面。
+- 程序目录下 `logs/log.txt` 里出现：
+
+  ```text
+  ERROR CORE::INSTANCE: [...] tun device error err=rust tun error 没有那个文件或目录 (os error 2)
+  ```
+
+## 授权步骤
+
+<Steps>
+1. 在首次启动的「需要网络权限」提示里点「立即授权」。
+2. 系统会弹出密码框，输入当前管理员账号的密码。
+3. 看到授权成功的提示后，完全退出并重新启动客户端。
+4. 到「设置 → 网络 → 虚拟网卡权限」确认显示已具备 `CAP_NET_ADMIN`。
+</Steps>
+
+当时点了「以后再说」也没关系，之后在设置里点同一个位置的「授权」按钮即可补授权。
+
+<Aside type="note" title="客户端做了什么">
+按提示文案，客户端会把 `cap_net_admin` / `cap_net_raw` 赋予本程序，必要时还会把随包的动态库目录写入 `/etc/ld.so.conf.d/astral-game.conf`。这些操作都需要管理员密码。
+</Aside>
+
+## 授权被拒绝
+
+如果弹出「授权被拒绝：需要管理员账号（polkit）」，说明当前登录的桌面账号没有管理员权限，polkit 不同意这次授权。
+
+1. 换一个有管理员权限的账号登录桌面，再点「授权」。
+2. 服务器或没有图形会话的机器上，可以请管理员以该账号登录桌面会话后再操作。
+3. 授权成功后仍需重启客户端才生效。
+
+## 检查 /dev/net/tun
+
+虚拟网卡依赖系统的 TUN 设备。终端执行：
+
+```bash
+ls -l /dev/net/tun
+```
+
+- 有输出（`crw-rw-rw- ... /dev/net/tun`）说明设备正常。
+- 提示「没有那个文件或目录」时，先加载内核模块：
+
+  ```bash
+  sudo modprobe tun
+  ls -l /dev/net/tun
+  ```
+
+- 在容器、无特权沙箱、部分精简系统里即使加载模块也拿不到该设备，此时客户端无法建立虚拟网卡，这是环境限制，不是配置问题。
+
+## 启动就报缺少库
+
+Linux 包是免安装目录，系统库缺失会在启动阶段直接退出。最常见的三个：
+
+| 报错关键字 | 需要安装 |
+| --- | --- |
+| `libayatana-appindicator3.so.1` | `libayatana-appindicator3-1`（托盘依赖） |
+| `libEGL.so.1` | `libegl1`（部分精简系统还需 `libgl1`） |
+| `libgtk-3.so.0` | `libgtk-3-0` |
+
+Debian / Ubuntu 一次装齐：
+
+```bash
+sudo apt install libayatana-appindicator3-1 libegl1 libgtk-3-0
+```
+
+其他发行版把包名换成对应名称即可，用下面的命令确认还缺什么：
+
+```bash
+ldd ./astral_game | grep "not found"
+```
+
+## 其他 Linux 常见问题
+
+**导出服务器列表失败**
+
+提示「导出失败：Couldn't find the executable zenity in the path」，安装 `zenity` 即可：
+
+```bash
+sudo apt install zenity
+```
+
+**点关闭后程序还在**
+
+「设置 → 应用 → 关闭时最小化到托盘」默认开启，点叉号只是隐藏到托盘。要真正退出，在托盘图标上右键选择退出；也可以关掉这个开关。
+
+**托盘没有图标**
+
+部分桌面环境（如未装扩展的 GNOME）不显示托盘图标。此时关闭最小化到托盘的选项，避免程序藏起来找不到。
+
+## 相关文档
+
+- [安装](/getting-started/installation/)
+- [网络设置](/user-guide/network-settings/)
+- [连接问题](/troubleshooting/connection-issues/)

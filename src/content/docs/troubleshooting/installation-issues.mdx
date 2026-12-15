@@ -84,35 +84,46 @@ import { Steps, Aside, Tabs, TabItem, Card, CardGrid } from '@astrojs/starlight/
 
 ## Linux
 
-### deb / rpm 安装失败
-
-```bash
-# Debian / Ubuntu
-sudo dpkg -i astral-*.deb
-sudo apt -f install
-
-# Fedora / CentOS
-sudo rpm -i astral-*.rpm
-```
-
-依赖缺失时，按报错提示安装对应包。Ubuntu / Debian 常用依赖：
-
-```bash
-sudo apt update
-sudo apt install libgtk-3-0 libssl3 libcurl4
-```
-
 ### tar.gz 无法运行
 
+新版只提供 `tar.gz` 与 Arch 包，解压后的可执行文件叫 `astral_game`：
+
 ```bash
-tar -xzf astral-linux-x64.tar.gz
-cd astral-linux-x64
-chmod +x astral
-./astral
+mkdir -p ~/astral
+tar -xzf astral-game-<版本>-linux-x64.tar.gz -C ~/astral
+cd ~/astral
+chmod +x astral_game
+./astral_game
 ```
 
-<Aside type="note" title="缺少库文件">
-用 `ldd ./astral | grep "not found"` 查看缺少的库，再到发行版仓库中安装对应包。
+压缩包解开就是程序本体（`astral_game` 加 `lib/`、`data/`），没有多一层版本目录，`lib/` 与 `data/` 不要与主程序分开移动。
+
+### 启动报缺少 libayatana-appindicator3
+
+精简桌面或服务器版系统常见，报错形如：
+
+```text
+./astral_game: error while loading shared libraries: libayatana-appindicator3.so.1: cannot open shared object file: No such file or directory
+```
+
+Debian / Ubuntu 安装：
+
+```bash
+sudo apt install libayatana-appindicator3-1
+```
+
+其他常见缺失项与处理见 [Linux 虚拟网卡与权限](/troubleshooting/linux-permissions/)。
+
+### 其他缺失库
+
+```bash
+ldd ./astral_game | grep "not found"
+```
+
+按提示到发行版仓库安装对应包。EGL 与 GTK 相关的包名通常是 `libegl1`、`libgtk-3-0`。
+
+<Aside type="note" title="deb / rpm 属于旧版">
+旧版 v2.9.x 归档提供 `deb` / `rpm`，新版 AstralGame 没有这两个格式，网上搜到的 `sudo dpkg -i astral-*.deb` 教程针对的是旧版。
 </Aside>
 
 ## 安全软件兼容性
