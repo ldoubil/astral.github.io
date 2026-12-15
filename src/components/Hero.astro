@@ -1,5 +1,9 @@
 ---
+import Default from '@astrojs/starlight/components/Hero.astro';
 import LandingHero from './LandingHero.astro';
+
+// 首页使用定制的产品 Hero；404 等其它带 hero 的页面继续沿用 Starlight 默认实现。
+const isHome = Astro.url.pathname === '/';
 ---
 
-<LandingHero />
+{isHome ? <LandingHero /> : <Default />}

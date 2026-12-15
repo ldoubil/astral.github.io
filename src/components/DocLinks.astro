@@ -1,0 +1,47 @@
+---
+const entries = [
+  {
+    num: '01',
+    title: '开始使用',
+    desc: '了解 Astral 是什么，下载并完成安装。',
+    href: '/getting-started/introduction/',
+  },
+  {
+    num: '02',
+    title: '快速上手',
+    desc: '完成基础设置，创建或加入第一个房间。',
+    href: '/quick-start/basic-settings/',
+  },
+  {
+    num: '03',
+    title: '联机与服务器',
+    desc: '游戏联机、CS2 教程，以及自建服务器部署。',
+    href: '/advanced/game-multiplayer/',
+  },
+  {
+    num: '04',
+    title: '问题排查',
+    desc: '安装、连接、NAT 与 Ping 不通的排查清单。',
+    href: '/troubleshooting/connection-issues/',
+  },
+];
+---
+
+<section class="sg-section sg-doclinks" aria-labelledby="doclinks-title">
+  <div class="sg-section-head">
+    <p class="sg-eyebrow">文档</p>
+    <h2 id="doclinks-title">按目标找到入口</h2>
+    <p class="sg-section-lead">第一次使用从「开始使用」开始；已经装好客户端，可以直接看快速上手或联机指南。</p>
+  </div>
+
+  <div class="sg-doclinks-grid">
+    {entries.map((entry) => (
+      <a class="sg-doclink" href={entry.href}>
+        <span class="sg-doclink-num">{entry.num}</span>
+        <span class="sg-doclink-title">{entry.title}</span>
+        <span class="sg-doclink-desc">{entry.desc}</span>
+        <span class="sg-doclink-arrow" aria-hidden="true">→</span>
+      </a>
+    ))}
+  </div>
+</section>

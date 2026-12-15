@@ -42,19 +42,81 @@ export default defineConfig({
 		],
 
 		title: 'Astral Game',
+		description:
+			'Astral Game 官方文档：基于 EasyTier 的跨平台 P2P 联机工具，无需公网 IP，创建房间即可和朋友在同一个虚拟局域网里联机。',
+		tagline: '开源免费的跨平台联机工具',
+		locales: {
+			root: { label: '简体中文', lang: 'zh-CN' },
+		},
+		titleDelimiter: '·',
 		logo: {
 			light: './src/assets/logo-light.svg',
 			dark: './src/assets/logo-dark.svg',
 			alt: 'Astral Game',
-			replacesTitle: true,
+			replacesTitle: false,
 		},
 		components: {
+			Header: './src/components/Header.astro',
 			SocialIcons: './src/components/EmailLink.astro',
 			PageSidebar: './src/components/PageSidebar.astro',
 			Hero: './src/components/Hero.astro',
 			Head: './src/components/Head.astro',
+			Footer: './src/components/Footer.astro',
 		},
 		customCss: ['./src/styles/site.css'],
+		head: [
+			{
+				tag: 'meta',
+				attrs: {
+					name: 'theme-color',
+					content: '#f4f7f5',
+					media: '(prefers-color-scheme: light)',
+				},
+			},
+			{
+				tag: 'meta',
+				attrs: {
+					name: 'theme-color',
+					content: '#0c1210',
+					media: '(prefers-color-scheme: dark)',
+				},
+			},
+			{
+				tag: 'meta',
+				attrs: {
+					property: 'og:image',
+					content: 'https://astral.fan/og.png',
+				},
+			},
+			{
+				tag: 'meta',
+				attrs: {
+					property: 'og:image:width',
+					content: '1200',
+				},
+			},
+			{
+				tag: 'meta',
+				attrs: {
+					property: 'og:image:height',
+					content: '630',
+				},
+			},
+			{
+				tag: 'meta',
+				attrs: {
+					property: 'og:image:alt',
+					content: 'Astral Game · 开源免费的跨平台联机工具',
+				},
+			},
+			{
+				tag: 'meta',
+				attrs: {
+					name: 'twitter:image',
+					content: 'https://astral.fan/og.png',
+				},
+			},
+		],
 		social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/AstralNext' }],
 		editLink: {
 			baseUrl: 'https://github.com/ldoubil/astral.github.io/tree/main/',

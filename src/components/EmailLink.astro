@@ -1,31 +1,6 @@
 ---
 import Default from '@astrojs/starlight/components/SocialIcons.astro';
-import AmlJumpDialog from './AmlJumpDialog.astro';
 ---
-
-<a
-	href="/getting-started/introduction/"
-	class="aml-invite docs-link"
-	aria-label="打开文档"
-	title="文档"
->
-	<span class="aml-invite-text">文档</span>
-</a>
-
-<span class="aml-invite-divider" aria-hidden="true"></span>
-
-<a
-	href="https://aml.astral.fan/"
-	class="aml-invite"
-	data-aml-invite
-	aria-label="AML MC启动器测试邀请"
-	title="前往 AML · MC启动器测试"
->
-	<span class="aml-invite-text">AML 启动器</span>
-	<span class="aml-invite-arrow" aria-hidden="true">↗</span>
-</a>
-
-<span class="aml-invite-divider" aria-hidden="true"></span>
 
 <a
 	class="hd-icon"
@@ -74,53 +49,8 @@ import AmlJumpDialog from './AmlJumpDialog.astro';
 </a>
 
 <Default><slot /></Default>
-<AmlJumpDialog />
 
 <style>
-	.aml-invite {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.25rem;
-		padding: 0.5em;
-		margin: -0.5em;
-		color: var(--sl-color-gray-2);
-		font-size: var(--sl-text-sm);
-		text-decoration: none;
-	}
-
-	.aml-invite:hover,
-	.aml-invite:focus-visible {
-		color: var(--sl-color-text-accent);
-	}
-
-	.aml-invite-text {
-		white-space: nowrap;
-		line-height: 1.1;
-		color: inherit;
-	}
-
-	.aml-invite-arrow {
-		opacity: 0.7;
-		color: inherit;
-	}
-
-	.aml-invite-divider {
-		display: inline-block;
-		width: 1px;
-		height: 1.5rem;
-		margin-inline: 0.5rem;
-		background: var(--sl-color-gray-5);
-		align-self: center;
-		flex-shrink: 0;
-	}
-
-	@media (max-width: 50rem) {
-		.aml-invite-text,
-		.aml-invite-arrow {
-			display: none;
-		}
-	}
-
 	/* 顶栏图标：QQ 群 / 腾讯频道 / 教程博客，排在 GitHub 左侧 */
 	:global(.social-icons) > a.hd-icon {
 		display: inline-flex;

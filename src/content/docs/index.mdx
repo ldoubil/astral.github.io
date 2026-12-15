@@ -1,6 +1,7 @@
 ---
 title: AstralGame | 跨平台游戏联机
 template: splash
+giscus: false
 head:
   - tag: title
     content: AstralGame | 跨平台游戏联机
@@ -22,15 +23,22 @@ hero:
 ---
 
 import { LinkButton } from '@astrojs/starlight/components';
+import FeatureGrid from '../../components/FeatureGrid.astro';
 import GameGrid from '../../components/GameGrid.astro';
 import DownloadSection from '../../components/DownloadSection.astro';
+import DocLinks from '../../components/DocLinks.astro';
 import VisitorCounterCard from '../../components/VisitorCounterCard.astro';
+
+<FeatureGrid />
 
 <GameGrid />
 
 <DownloadSection />
 
+<DocLinks />
+
 <section class="sg-final">
+  <p class="sg-eyebrow">开始联机</p>
   <h2>开一局</h2>
   <p class="sg-section-lead">下载后创建房间，把房间信息发给朋友就行。</p>
   <div class="sg-final-actions">
