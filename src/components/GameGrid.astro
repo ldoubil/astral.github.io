@@ -1,5 +1,19 @@
 ---
+import { existsSync } from 'node:fs';
 import gamesData from '../data/games.json';
+
+const publicDir = new URL('../../public/', import.meta.url);
+
+/** 按实际存在的文件解析图标，兼容同步数据里 .jpg/.png 后缀不一致的情况。 */
+const resolveAsset = (asset?: string) => {
+  if (!asset) return null;
+  const base = asset.replace(/\.[^./]+$/, '');
+  const candidates = [asset, `${base}.png`, `${base}.jpg`, `${base}.jpeg`, `${base}.webp`];
+  for (const candidate of new Set(candidates)) {
+    if (existsSync(new URL(candidate, publicDir))) return candidate;
+  }
+  return null;
+};
 
 const games = gamesData.games
   .filter((game) => game.show_in_picker && game.id !== 'other')
@@ -8,6 +22,9 @@ const games = gamesData.games
     ...game,
     description: (game as { description?: string }).description ?? '',
     color: (game as { color?: string }).color ?? 'var(--sl-color-accent)',
+    icon:
+      resolveAsset((game as { icon_asset?: string }).icon_asset) ??
+      resolveAsset((game as { grid_asset?: string }).grid_asset),
   }));
 ---
 
@@ -27,7 +44,21 @@ const games = gamesData.games
         style={`--sg-game-color: ${game.color}`}
         title={game.description ?? game.name}
       >
-        <span class="sg-game-mark" aria-hidden="true">{game.name_zh.slice(0, 1)}</span>
+        <span class="sg-game-mark" aria-hidden="true">
+          <span class="sg-game-initial">{game.name_zh.slice(0, 1)}</span>
+          {game.icon && (
+            <img
+              class="sg-game-icon"
+              src={`/${game.icon}`}
+              alt=""
+              width="36"
+              height="36"
+              loading="lazy"
+              decoding="async"
+              onerror="this.remove()"
+            />
+          )}
+        </span>
         <span class="sg-game-copy">
           <span class="sg-game-name">{game.name_zh}</span>
           <span class="sg-game-en">{game.name}</span>

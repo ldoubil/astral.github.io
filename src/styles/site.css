@@ -299,18 +299,32 @@
 }
 
 .sg-game-mark {
+  position: relative;
   display: grid;
   flex: none;
   place-items: center;
-  width: 2rem;
-  height: 2rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--sg-game-color, var(--sl-color-accent)) 45%, transparent);
-  border-radius: 0.45rem;
+  border-radius: 0.5rem;
   background: color-mix(in srgb, var(--sg-game-color, var(--sl-color-accent)) 12%, transparent);
   color: color-mix(in srgb, var(--sg-game-color, var(--sl-color-accent)) 55%, var(--sl-color-white));
   font-size: var(--sl-text-sm);
   font-weight: 700;
   line-height: 1;
+}
+
+.sg-game-initial {
+  line-height: 1;
+}
+
+.sg-game-icon {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .sg-game-copy {
