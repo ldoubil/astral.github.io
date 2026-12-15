@@ -1,0 +1,57 @@
+---
+import { Icon } from '@astrojs/starlight/components';
+import gamesData from '../data/games.json';
+
+const gameCount = gamesData.games.filter((game) => game.show_in_picker && game.id !== 'other').length;
+
+const features = [
+  {
+    icon: 'random' as const,
+    title: '无需公网 IP',
+    body: 'P2P 直连优先，NAT 穿透交给 EasyTier 处理，不用改路由器或做端口映射。',
+  },
+  {
+    icon: 'puzzle' as const,
+    title: '游戏开箱即用',
+    body: `内置 ${gameCount} 款常见游戏的联机规则，选好游戏就能直接创建房间。`,
+  },
+  {
+    icon: 'laptop' as const,
+    title: '全平台可用',
+    body: 'Windows、Android、Linux 都提供安装包，界面与配置方式保持一致。',
+  },
+  {
+    icon: 'star' as const,
+    title: 'P2P 加密直连',
+    body: '设备之间的流量加密传输，房间信息可以放心分享给朋友。',
+  },
+  {
+    icon: 'setting' as const,
+    title: '图形界面管理',
+    body: '创建房间、加入房间、服务器和网络设置都在界面里完成，不必手写配置。',
+  },
+  {
+    icon: 'rocket' as const,
+    title: '公共服务器与自建',
+    body: '公共服务器开箱可用，也可以按教程部署自己的 EasyTier 服务端。',
+  },
+];
+---
+
+<section class="sg-section sg-features" aria-labelledby="features-title">
+  <div class="sg-section-head">
+    <p class="sg-eyebrow">为什么用 Astral</p>
+    <h2 id="features-title">把联机这件事做简单</h2>
+    <p class="sg-section-lead">不需要公网 IP，也不用研究网络配置；选好游戏、创建房间，就能开始。</p>
+  </div>
+
+  <ul class="sg-feature-grid">
+    {features.map((feature) => (
+      <li class="sg-feature">
+        <span class="sg-feature-icon" aria-hidden="true"><Icon name={feature.icon} /></span>
+        <h3>{feature.title}</h3>
+        <p>{feature.body}</p>
+      </li>
+    ))}
+  </ul>
+</section>

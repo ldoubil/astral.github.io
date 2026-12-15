@@ -1,0 +1,106 @@
+---
+import Default from '@astrojs/starlight/components/Footer.astro';
+import AmlJumpDialog from './AmlJumpDialog.astro';
+import logoLight from '../assets/logo-light.svg';
+import logoDark from '../assets/logo-dark.svg';
+
+const year = new Date().getFullYear();
+
+type FooterLink = { label: string; href: string; external?: boolean; aml?: boolean };
+
+const productLinks: FooterLink[] = [
+	{ label: 'AstralGame 下载', href: '/getting-started/download/' },
+	{ label: '界面预览', href: '/preview/' },
+	{ label: '安装指南', href: '/getting-started/installation/' },
+	{ label: 'GitHub Releases', href: 'https://github.com/AstralNext/AstralGame/releases', external: true },
+];
+
+const docLinks: FooterLink[] = [
+	{ label: '简介', href: '/getting-started/introduction/' },
+	{ label: '快速上手', href: '/quick-start/basic-settings/' },
+	{ label: '游戏联机指南', href: '/advanced/game-multiplayer/' },
+	{ label: '问题排查', href: '/troubleshooting/connection-issues/' },
+];
+
+const communityLinks: FooterLink[] = [
+	{ label: 'QQ 群', href: 'https://qm.qq.com/q/MGETTxg524', external: true },
+	{ label: '腾讯频道', href: 'https://pd.qq.com/s/90vkmvwar', external: true },
+	{ label: '教程博客', href: 'https://acg-n.cn', external: true },
+	{ label: 'AML 启动器', href: 'https://aml.astral.fan/', external: true, aml: true },
+];
+---
+
+<Default {...Astro.props} />
+
+<footer class="sg-footer">
+	<div class="sg-footer-grid">
+		<div class="sg-footer-brand">
+			<a class="sg-footer-logo" href="/" aria-label="Astral Game 首页">
+				<img src={logoLight.src} alt="" width="32" height="32" class="dark:sl-hidden" />
+				<img src={logoDark.src} alt="" width="32" height="32" class="light:sl-hidden" />
+				<span>Astral Game</span>
+			</a>
+			<p>开源免费的跨平台联机工具，基于 EasyTier 构建。</p>
+			<a class="sg-footer-repo" href="https://github.com/AstralNext" target="_blank" rel="noopener noreferrer">
+				GitHub 组织 ↗
+			</a>
+		</div>
+
+		<nav class="sg-footer-col" aria-labelledby="sg-footer-product">
+			<h2 id="sg-footer-product">产品</h2>
+			<ul>
+				{productLinks.map((link) => (
+					<li>
+						<a
+							href={link.href}
+							target={link.external ? '_blank' : undefined}
+							rel={link.external ? 'noopener noreferrer' : undefined}
+						>
+							{link.label}{link.external && <span aria-hidden="true"> ↗</span>}
+						</a>
+					</li>
+				))}
+			</ul>
+		</nav>
+
+		<nav class="sg-footer-col" aria-labelledby="sg-footer-docs">
+			<h2 id="sg-footer-docs">文档</h2>
+			<ul>
+				{docLinks.map((link) => (
+					<li><a href={link.href}>{link.label}</a></li>
+				))}
+			</ul>
+		</nav>
+
+		<nav class="sg-footer-col" aria-labelledby="sg-footer-community">
+			<h2 id="sg-footer-community">社区</h2>
+			<ul>
+				{communityLinks.map((link) => (
+					<li>
+						<a
+							href={link.href}
+							target="_blank"
+							rel="noopener noreferrer"
+							data-aml-invite={link.aml ? '' : undefined}
+						>
+							{link.label}<span aria-hidden="true"> ↗</span>
+						</a>
+					</li>
+				))}
+			</ul>
+		</nav>
+	</div>
+
+	<div class="sg-footer-bottom">
+		<span>© {year} Astral Game</span>
+		<a
+			class="sg-footer-built"
+			href="https://starlight.astro.build"
+			target="_blank"
+			rel="noopener noreferrer"
+		>基于 Astro 与 Starlight 构建</a>
+		<a class="sg-footer-top" href="#_top">回到顶部 ↑</a>
+	</div>
+</footer>
+
+<AmlJumpDialog />

@@ -1,22 +1,67 @@
 ---
-import { Card, CardGrid, LinkButton } from '@astrojs/starlight/components';
-import data from '../data/games.json';
+import { readFileSync } from 'node:fs';
+import { LinkButton } from '@astrojs/starlight/components';
+import gamesData from '../data/games.json';
 
-const gameCount = data.games.filter((game) => game.show_in_picker && game.id !== 'other').length;
+const gameCount = gamesData.games.filter((game) => game.show_in_picker && game.id !== 'other').length;
+
+const readLatest = (file: string) => {
+  try {
+    const source = readFileSync(new URL(`../../public/${file}`, import.meta.url), 'utf8');
+    const list = JSON.parse(source);
+    return Array.isArray(list) && list.length > 0 ? list[0] : null;
+  } catch {
+    return null;
+  }
+};
+
+const gameLatest = readLatest('downloads-game.json');
+const generalLatest = readLatest('downloads-astral.json');
+
+const versionLabel = (latest: { version?: string; date?: string } | null) => {
+  if (!latest?.version) return null;
+  return { version: latest.version, date: latest.date };
+};
+
+const gameVersion = versionLabel(gameLatest);
+const generalVersion = versionLabel(generalLatest);
 ---
 
-<section class="sg-section sg-products" id="downloads">
-  <h2>下载</h2>
+<section class="sg-section sg-products" id="downloads" aria-labelledby="downloads-title">
+  <div class="sg-section-head">
+    <p class="sg-eyebrow">下载</p>
+    <h2 id="downloads-title">选择你的版本</h2>
+    <p class="sg-section-lead">两个客户端都不需要公网 IP。游戏版开箱即用，通用版适合需要多个网络实例的场景。</p>
+  </div>
 
-  <CardGrid>
-    <Card title="AstralGame">
-      <p>支持 {gameCount} 款游戏，Windows、Android、Linux 都有安装包。</p>
+  <div class="sg-product-grid">
+    <article class="sg-product sg-product--primary">
+      <div class="sg-product-head">
+        <h3>AstralGame</h3>
+        <span class="sg-chip sg-chip--accent">推荐</span>
+      </div>
+      <p class="sg-product-desc">支持 {gameCount} 款游戏，按游戏自动完成联机配置，适合个人玩家和小团队。</p>
+      <ul class="sg-product-platforms" aria-label="支持平台">
+        <li>Windows</li>
+        <li>Android</li>
+        <li>Linux</li>
+      </ul>
       <ul class="sg-product-points">
-        <li>按游戏自动配置</li>
+        <li>选好游戏即可创建房间</li>
         <li>P2P 直连、加密传输</li>
       </ul>
+      <p class="sg-product-version">
+        {gameVersion ? (
+          <>
+            最新版本：<strong>{gameVersion.version}</strong>
+            {gameVersion.date ? ` · ${gameVersion.date}` : ''}
+          </>
+        ) : (
+          '前往下载页查看最新版本'
+        )}
+      </p>
       <div class="sg-product-actions">
-        <LinkButton href="#" variant="primary" data-open-game-download>
+        <LinkButton href="#" variant="primary" icon="download" iconPlacement="start" data-open-game-download>
           下载 AstralGame
         </LinkButton>
         <LinkButton
@@ -26,16 +71,35 @@ const gameCount = data.games.filter((game) => game.show_in_picker && game.id !==
           rel="noopener noreferrer"
         >仓库 ↗</LinkButton>
       </div>
-    </Card>
+    </article>
 
-    <Card title="Astral 通用版">
-      <p>需要同时开多个网络实例时用这个。</p>
+    <article class="sg-product">
+      <div class="sg-product-head">
+        <h3>Astral 通用版</h3>
+        <span class="sg-chip">多实例</span>
+      </div>
+      <p class="sg-product-desc">需要同时开多个网络实例时用这个，每个实例独立配置、互不影响。</p>
+      <ul class="sg-product-platforms" aria-label="支持平台">
+        <li>Windows</li>
+        <li>Android</li>
+        <li>Linux</li>
+      </ul>
       <ul class="sg-product-points">
         <li>多实例并行</li>
         <li>每个实例独立配置</li>
       </ul>
+      <p class="sg-product-version">
+        {generalVersion ? (
+          <>
+            最新版本：<strong>{generalVersion.version}</strong>
+            {generalVersion.date ? ` · ${generalVersion.date}` : ''}
+          </>
+        ) : (
+          '前往下载页查看最新版本'
+        )}
+      </p>
       <div class="sg-product-actions">
-        <LinkButton href="#" variant="secondary" data-open-general-download>
+        <LinkButton href="#" variant="secondary" icon="download" iconPlacement="start" data-open-general-download>
           下载通用版
         </LinkButton>
         <LinkButton
@@ -45,8 +109,12 @@ const gameCount = data.games.filter((game) => game.show_in_picker && game.id !==
           rel="noopener noreferrer"
         >仓库 ↗</LinkButton>
       </div>
-    </Card>
-  </CardGrid>
+    </article>
+  </div>
+
+  <p class="sg-product-note">
+    安装步骤见 <a href="/getting-started/installation/">安装指南</a>，Windows 10 1903 及以上版本可用。
+  </p>
 
   <div class="sg-archive">
     <span>历史归档 · Astral v2.9.x</span>

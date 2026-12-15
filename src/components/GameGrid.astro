@@ -1,20 +1,43 @@
 ---
-import { Card, CardGrid } from '@astrojs/starlight/components';
-import data from '../data/games.json';
+import gamesData from '../data/games.json';
 
-const games = data.games
+const games = gamesData.games
   .filter((game) => game.show_in_picker && game.id !== 'other')
-  .sort((a, b) => a.sort - b.sort);
+  .sort((a, b) => a.sort - b.sort)
+  .map((game) => ({
+    ...game,
+    description: (game as { description?: string }).description ?? '',
+    color: (game as { color?: string }).color ?? 'var(--sl-color-accent)',
+  }));
 ---
 
-<section class="sg-section sg-games" id="games">
-  <h2>已适配 {games.length} 款游戏</h2>
+<section class="sg-section sg-games" id="games" aria-labelledby="games-title">
+  <div class="sg-section-head">
+    <p class="sg-eyebrow">游戏支持</p>
+    <h2 id="games-title">已适配 {games.length} 款游戏</h2>
+    <p class="sg-section-lead">
+      常见局域网游戏已经内置联机规则，选好游戏即可开局。其他支持局域网的游戏也可以按通用流程手动配置。
+    </p>
+  </div>
 
-  <CardGrid>
+  <ul class="sg-game-wall">
     {games.map((game) => (
-      <Card title={game.name_zh}>
-        <p class="sg-game-en">{game.name}</p>
-      </Card>
+      <li
+        class="sg-game"
+        style={`--sg-game-color: ${game.color}`}
+        title={game.description ?? game.name}
+      >
+        <span class="sg-game-mark" aria-hidden="true">{game.name_zh.slice(0, 1)}</span>
+        <span class="sg-game-copy">
+          <span class="sg-game-name">{game.name_zh}</span>
+          <span class="sg-game-en">{game.name}</span>
+          {game.description && <span class="sg-game-desc">{game.description}</span>}
+        </span>
+      </li>
     ))}
-  </CardGrid>
+  </ul>
+
+  <p class="sg-games-more">
+    <a href="/advanced/game-multiplayer/">查看通用联机指南 →</a>
+  </p>
 </section>
